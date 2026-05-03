@@ -1,0 +1,12 @@
+{
+  "name": "LingoPartner AI",
+  "description": "A real-time conversational AI partner for language learning with instant grammar feedback and immersive roleplay scenarios.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "AI-powered conversation",
+    "Real-time feedback",
+    "Multi-language support"
+  ]
+}

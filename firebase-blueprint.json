@@ -1,0 +1,69 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with language learning preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "targetLanguage": { "type": "string" },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "targetLanguage"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A chat session between a user and the AI.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "scenarioId": { "type": "string" },
+        "language": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastMessage": { "type": "string" }
+      },
+      "required": ["userId", "language", "createdAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "An individual message in a conversation.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "content": { "type": "string" },
+        "feedback": { "type": "string", "description": "Optional grammar or stylistic feedback for user messages." },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "role", "content", "timestamp"]
+    },
+    "Scenario": {
+      "title": "Scenario",
+      "description": "A predefined roleplay scenario.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "language": { "type": "string" },
+        "difficulty": { "type": "string" }
+      },
+      "required": ["title", "description"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles."
+    },
+    "conversations/{conversationId}": {
+      "schema": "Conversation",
+      "description": "Chat sessions."
+    },
+    "conversations/{conversationId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Messages within a session."
+    }
+  }
+}
